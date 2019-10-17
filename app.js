@@ -22,9 +22,9 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 // global error handler
 app.use(errorHandler);
-const Port = process.env.PORT || 8080
-app.listen(Port, () => {
-    console.log(`Server started at port: ${Port}`);
+ 
+app.listen(8080, () => {
+    console.log(`Server started at port: 8080`);
 }
 );
 app.use('/news', require('./controllers/news.controller'));
