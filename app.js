@@ -22,7 +22,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 // global error handler
 app.use(errorHandler);
-const Port = process.env.PORT || 3000
+const Port = process.env.PORT || 8080
 app.listen(Port, () => {
     console.log(`Server started at port: ${Port}`);
 }
