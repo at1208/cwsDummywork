@@ -1,6 +1,6 @@
 const mongoose=require("mongoose")
 
-mongoose.connect("mongodb+srv://aman:JnVEIRYxwWs1BMT2@cluster0-0cj6f.mongodb.net/koolcaken?retryWrites=true&w=majority",{ useNewUrlParser: true,useUnifiedTopology: true,useCreateIndex: true,},function(error){
+mongoose.connect("mongodb+srv://aman:JnVEIRYxwWs1BMT2@cluster0-0cj6f.mongodb.net/koolcaken?retryWrites=true&w=majority",{ useNewUrlParser: true,useUnifiedTopology: true,useCreateIndex: true,},(error)=>{
     mongoose.Promise = global.Promise;
 if(!error){
 console.log("connection succeded")

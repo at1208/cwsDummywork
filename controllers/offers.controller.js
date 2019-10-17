@@ -24,7 +24,7 @@ router.get("/getalloffers",function(req,res){
 
 
 
-router.post('/offersregister', app.post("/offersregister", function(req, res){
+router.post('/offersregister', app.post("/offersregister", (req, res) => {
     var form = new formidable.IncomingForm();
     form.parse(req, function (err, fields, files) {
         // console.log(fields)
@@ -67,7 +67,7 @@ router.delete('/:id', _delete);*/
 
 module.exports = router;
 
-router.post('/update/:id', app.post("/update/:id", function(req, res){
+router.post('/update/:id', app.post("/update/:id", (req, res) => {
     const id = req.params.id;
     console.log(id);
     OffersModel.findOne({ _id: id }, function (err, foundObject) {
@@ -108,7 +108,7 @@ router.post('/update/:id', app.post("/update/:id", function(req, res){
 }
 )
 );
-router.post('/delete/:id', app.post("/delete/:id", function(req, res){
+router.post('/delete/:id', app.post("/delete/:id", (req, res) => {
     const id = req.params.id;
     console.log(id);
     OffersModel.findOneAndRemove({ _id: id }, function (err) {
@@ -119,7 +119,7 @@ router.post('/delete/:id', app.post("/delete/:id", function(req, res){
         else {
             res.status(200).send("Deleted Succesfully");
         }
-
+       
 
 }
 )

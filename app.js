@@ -22,9 +22,9 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 // global error handler
 app.use(errorHandler);
- const Port = process.env.PORT || 8080
-app.listen(Port, function() {
-   console.log('Listening...');
+
+app.listen(3000, () => {
+    console.log(`Server started at port: 3000`);
 }
 );
 app.use('/news', require('./controllers/news.controller'));
@@ -39,7 +39,7 @@ app.use(session({
 
 //Setting Headers for CORS purpose
 
-app.use( function (req, res, next){
+app.use((req, res, next) => {
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader(
       "Access-Control-Allow-Headers",
