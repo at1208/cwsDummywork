@@ -6,7 +6,7 @@ var randomNumberID='9';
 // const UserModel = require("../model/users.model");
 const UserDB = mongoose.model("User");
 
-exports.createUser = (req, res, next) => {
+exports.createUser = function(req, res, next){
     console.log('hit--');
     // console.log(req.body);
     // var newuser = new UserDB();
@@ -50,7 +50,7 @@ exports.createUser = (req, res, next) => {
   //   console.log(req.body);
   //   var email = req.body.email;
   //   var password = req.body.password;
-    
+
   //   if (email && password) {
   //     UserDB.findOne({ email: email, hash: password }, function (err, user) {
 
@@ -70,7 +70,7 @@ exports.createUser = (req, res, next) => {
   //     }
   //     )
   // }
-  
+
   let fetchedUser;
   // console.log(req.body.email,req.body.password );
   UserDB.findOne({ email: req.body.email })

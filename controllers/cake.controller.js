@@ -27,7 +27,7 @@ router.get("/getcakebycategory", function (req, res) {
 })
 
 
-router.post('/cakesregister', app.post("/cakesregister", (req, res) => {
+router.post('/cakesregister', app.post("/cakesregister", function(req, res) {
 
 
     //console.log(req.body);
@@ -58,7 +58,7 @@ router.post('/cakesregister', app.post("/cakesregister", (req, res) => {
 
 module.exports = router;
 
-router.post('/update/:id', app.post("/update/:id", (req, res) => {
+router.post('/update/:id', app.post("/update/:id", function(req, res) {
     const id = req.params.id;
     console.log(id);
     CakesModel.findOne({ _id: id }, function (err, cakes) {
@@ -106,7 +106,7 @@ router.post('/update/:id', app.post("/update/:id", (req, res) => {
 }
 )
 );
-router.post('/delete/:id', app.post("/delete/:id", (req, res) => {
+router.post('/delete/:id', app.post("/delete/:id", function(req, res){
     const id = req.params.id;
     console.log(id);
     CakesModel.findOneAndRemove({ _id: id }, function (err) {

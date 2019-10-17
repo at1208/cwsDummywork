@@ -21,7 +21,7 @@ router.get("/getall", function (req, res) {
 })
 
 
-router.post('/placeorder', app.post("/placeorder", (req, res) => {
+router.post('/placeorder', app.post("/placeorder", function(req, res){
     //console.log(req.body);
     /*var form = new formidable.IncomingForm();
     form.parse(req, function (err, fields, files) {
@@ -76,7 +76,7 @@ router.post('/placeorder', app.post("/placeorder", (req, res) => {
 
 module.exports = router;
 
-router.post('/update/:id', app.post("/update/:id", (req, res) => {
+router.post('/update/:id', app.post("/update/:id", function(req, res){
     const id = req.params.id;
     console.log(id);
     PlaceOrderModel.findOne({ orderID: id }, function (err, PlaceOrder) {
@@ -139,7 +139,7 @@ router.post('/update/:id', app.post("/update/:id", (req, res) => {
 
 
 
-router.post('/delete/:id', app.post("/delete/:id", (req, res) => {
+router.post('/delete/:id', app.post("/delete/:id", function(req, res){
     const id = req.params.id;
     console.log(id);
     PlaceOrderModel.findOneAndRemove({ _id: id }, function (err) {

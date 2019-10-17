@@ -24,7 +24,7 @@ const multiparty = require('multiparty');
 
 // }));
 
-router.post('/newsregister', app.post("/newsregister", (req, res) => {
+router.post('/newsregister', app.post("/newsregister", function(req, res){
     var form = new formidable.IncomingForm();
     form.parse(req, function (err, fields, files) {
         // console.log(fields)
@@ -66,7 +66,7 @@ router.get("/getall",function(req,res){
     .catch(err=>res.status(500).json(" Sever Error"))
 })
 
-router.post('/update/:id', app.post("/update/:id", (req, res) => {
+router.post('/update/:id', app.post("/update/:id", function(req, res){
     const id = req.params.id;
     console.log(id);
     NewsModel.findOne({ _id: id }, function (err, foundObject) {
@@ -107,7 +107,7 @@ router.post('/update/:id', app.post("/update/:id", (req, res) => {
 }
 )
 );
-router.post('/delete/:id', app.post("/delete/:id", (req, res) => {
+router.post('/delete/:id', app.post("/delete/:id", function(req, res){
     const id = req.params.id;
     console.log(id);
     NewsModel.findOneAndRemove({ _id: id }, function (err) {
@@ -118,7 +118,7 @@ router.post('/delete/:id', app.post("/delete/:id", (req, res) => {
         else {
             res.status(200).send("Deleted Succesfully");
         }
-       
+
 
 }
 )
