@@ -1,6 +1,6 @@
 const mongoose=require("mongoose")
 
-mongoose.connect("https://github.com/at1208/cake-site-backend.git",{ useNewUrlParser: true,useUnifiedTopology: true,useCreateIndex: true,},(error)=>{
+mongoose.connect("mongodb://127.0.0.1:27017",{ useNewUrlParser: true,useUnifiedTopology: true,useCreateIndex: true,},(error)=>{
     mongoose.Promise = global.Promise;
 if(!error){
 console.log("connection succeded")
